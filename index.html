@@ -1,7 +1,7 @@
-<!DOCTYPE html><html lang="en"><head>
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SchedLab — CPU Process Scheduling Simulator</title>
+  <title>SchedLab — CPU Scheduling Simulator</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script src="data.js"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
@@ -174,6 +174,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       font: 12px/1.6 Rubik, sans-serif;
       white-space: pre-line;
       pointer-events: none;
+      direction: ltr;
+      text-align: left;
     }
     .execution-track {
       border-radius: 10px;
@@ -188,62 +190,60 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </style>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
-  <div class="min-h-[1024px] w-full flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-screen w-full flex flex-col">
 
     <!-- LEFT VERTICAL PATCHBAY RAIL -->
-    <aside class="w-full lg:w-80 shrink-0 bg-light-surface-container-low border-b lg:border-b-0 lg:border-r border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-lg">
+    <aside class="w-full shrink-0 bg-light-surface-container-low border-b border-light-outline-variant p-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-md">
       <!-- Brand / Instrument Title -->
-      <header class="flex items-start justify-between gap-gutter-sm pb-gutter-md border-b border-light-outline-variant">
+      <header class="order-1 lg:col-span-12 flex items-start justify-between gap-gutter-sm pb-gutter-md border-b border-light-outline-variant">
         <div>
           <div class="flex items-center gap-gutter-sm">
             <span class="material-symbols-outlined text-light-primary text-headline-md" aria-hidden="true">memory</span>
             <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">SchedLab</h1>
           </div>
           <p class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs" data-design-text-token="body-sm">
-            CPU Scheduling Oscilloscope
+            CPU Scheduling Simulator
           </p>
         </div>
         <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant font-mono text-mono-sm" data-design-text-token="mono-sm">
-          4-ALGO
+          4 algorithms
         </span>
       </header>
 
-      <!-- Example Presets -->
-      <section class="flex flex-col gap-gutter-sm">
-        <div class="flex items-center justify-between">
-          <h2 class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Workload Examples</h2>
-        </div>
-        <div class="grid grid-cols-1 gap-gutter-xs" id="preset-buttons">
+      <!-- Optional Example Presets -->
+      <details class="order-4 lg:col-span-3 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md">
+        <summary class="cursor-pointer font-label text-label-lg text-light-on-surface">Presets <span class="font-body text-body-sm text-light-on-surface-variant">optional</span></summary>
+        <div class="grid grid-cols-1 gap-gutter-xs mt-gutter-sm" id="preset-buttons">
           <button type="button" data-preset="project" class="preset-btn text-left px-gutter-md py-gutter-sm rounded border border-light-primary bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg flex items-center justify-between transition-colors duration-state-change">
-            <span data-design-text-token="label-lg">Project Dataset</span>
-            <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">From scheduler</span>
+            <span data-design-text-token="label-lg">Project data</span>
+            <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">loaded</span>
           </button>
           <button type="button" data-preset="convoy" class="preset-btn text-left px-gutter-md py-gutter-sm rounded border border-light-primary bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg flex items-center justify-between transition-colors duration-state-change">
-            <span data-design-text-token="label-lg">Convoy Effect</span>
+            <span data-design-text-token="label-lg">Convoy effect</span>
             <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">P1=12ms</span>
           </button>
           <button type="button" data-preset="burst" class="preset-btn text-left px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-lg flex items-center justify-between transition-colors duration-state-change hover:text-light-on-surface">
-            <span data-design-text-token="label-lg">Short-Burst Mix</span>
-            <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">5 jobs</span>
+            <span data-design-text-token="label-lg">Short jobs</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">5 processes</span>
           </button>
           <button type="button" data-preset="timeshare" class="preset-btn text-left px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-lg flex items-center justify-between transition-colors duration-state-change hover:text-light-on-surface">
-            <span data-design-text-token="label-lg">Time-Sharing</span>
-            <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Staggered</span>
+            <span data-design-text-token="label-lg">Time sharing</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">staggered arrivals</span>
           </button>
         </div>
-      </section>
+      </details>
 
       <!-- Round Robin Quantum Dial -->
-      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex items-center justify-between gap-gutter-xs">
+      <section class="order-3 lg:col-span-3 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex items-center justify-between gap-gutter-xs">
         <div class="min-w-0">
-          <p class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">RR Time Quantum</p>
-          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Preemption slice</p>
+          <p class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">RR time quantum</p>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Duration per turn</p>
         </div>
         <div class="flex items-center gap-gutter-xs shrink-0">
           <button id="quantum-dec" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Decrease time quantum" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change">
             <span class="material-symbols-outlined text-title-sm" aria-hidden="true">remove</span>
           </button>
-          <span id="quantum-val" class="w-10 text-center font-mono text-mono-md text-algo-rr tabular-nums" data-design-text-token="mono-md">2 ms</span>
+          <span id="quantum-val" dir="ltr" class="w-10 text-center font-mono text-mono-md text-algo-rr tabular-nums" data-design-text-token="mono-md">2 ms</span>
           <button id="quantum-inc" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Increase time quantum" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change">
             <span class="material-symbols-outlined text-title-sm" aria-hidden="true">add</span>
           </button>
@@ -251,13 +251,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
 
       <!-- Process Patchbay Queue -->
-      <section class="flex-1 flex flex-col gap-gutter-sm min-h-0">
+      <section class="order-2 lg:col-span-6 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm min-h-0">
         <div class="flex items-center justify-between">
-          <h2 class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Input Processes</h2>
-          <span id="process-count" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">4 active</span>
+          <h2 class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">1. Input processes</h2>
+          <span id="process-count" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">5 processes</span>
         </div>
-        <p class="font-body text-body-sm text-light-on-surface-variant" title="A means Arrival Time; B means Burst Time">
-          Enter Arrival Time (A) and Burst Time (B) for each process below.
+        <p class="font-body text-body-sm text-light-on-surface-variant" title="A = Arrival Time, B = Burst Time">
+          Enter each process's arrival time (A) and burst time (B). All times are in milliseconds.
         </p>
 
         <div id="process-list" class="flex flex-col gap-gutter-xs">
@@ -267,7 +267,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="pt-gutter-xs flex items-center gap-gutter-sm">
           <button id="add-process-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
             <span class="material-symbols-outlined text-title-sm" aria-hidden="true">add</span>
-            <span data-design-text-token="label-lg">Add Process</span>
+            <span data-design-text-token="label-lg">Add process</span>
           </button>
           <button id="reset-queue-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container">
             <span data-design-text-token="label-lg">Reset</span>
@@ -280,96 +280,50 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <main class="flex-1 min-w-0 p-gutter-lg flex flex-col gap-gutter-lg">
 
       <!-- TOP CHRONOMETER & VERDICT BAR -->
-      <header class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-wrap items-center justify-between gap-gutter-md">
+      <header class="order-3 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-wrap items-center gap-gutter-md" aria-labelledby="simulation-heading">
         <!-- Playback & Clock Scrubber -->
         <div class="flex items-center gap-gutter-md flex-wrap">
           <div class="flex items-center gap-gutter-xs">
-            <h2 class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Simulation</h2>
+            <h2 id="simulation-heading" class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">3. Run simulation</h2>
             <button id="play-pause-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary-container">
               <span id="play-icon" class="material-symbols-outlined text-title-sm" aria-hidden="true">play_arrow</span>
               <span id="play-label" data-design-text-token="label-lg">Run</span>
             </button>
-            <button id="step-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Step forward 1 ms" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change">
+            <button id="step-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Advance by one millisecond" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change">
               <span class="material-symbols-outlined text-headline-md" aria-hidden="true">skip_next</span>
             </button>
-            <button id="rewind-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Reset clock to 0" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change">
+            <button id="rewind-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Reset clock to zero" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change">
               <span class="material-symbols-outlined text-headline-md" aria-hidden="true">replay</span>
             </button>
           </div>
 
           <div class="flex items-center gap-gutter-sm">
-            <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">CPU Clock</span>
-            <input id="clock-scrubber" type="range" min="0" max="24" value="24" class="w-36 accent-light-primary cursor-pointer" aria-label="CPU clock scrubber">
-            <span id="clock-readout" class="font-mono text-mono-md text-light-on-surface tabular-nums w-20" data-design-text-token="mono-md">t = 24 ms</span>
-          </div>
-        </div>
-
-        <!-- Live Efficiency Verdict -->
-        <div class="flex flex-col gap-gutter-xs">
-          <h2 class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Comparison</h2>
-          <div class="flex items-center gap-gutter-md flex-wrap">
-            <div class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center gap-gutter-sm">
-              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Lowest Wait:</span>
-              <button type="button" id="winner-wait" data-winner-algo="sjn" class="font-mono text-mono-md text-algo-sjn tabular-nums underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary" aria-label="Select the algorithm with the lowest average waiting time">SJN (4.00 ms)</button>
-            </div>
-            <div class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center gap-gutter-sm">
-              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Lowest Turnaround:</span>
-              <button type="button" id="winner-tat" data-winner-algo="sjn" class="font-mono text-mono-md text-algo-sjn tabular-nums underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary" aria-label="Select the algorithm with the lowest average turnaround time">SJN (10.00 ms)</button>
-            </div>
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Simulation time</span>
+            <input id="clock-scrubber" type="range" min="0" max="24" value="24" class="w-36 accent-light-primary cursor-pointer" aria-label="Scrub simulation time">
+            <span id="clock-readout" dir="ltr" class="font-mono text-mono-md text-light-on-surface tabular-nums w-20" data-design-text-token="mono-md">t = 24 ms</span>
           </div>
         </div>
       </header>
 
-      <details open dir="rtl" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm">
-        <summary class="cursor-pointer font-headline text-title-sm text-light-on-surface">دليل سريع للمبتدئين <span class="font-body text-body-sm text-light-on-surface-variant">— من إدخال العمليات إلى فهم النتائج</span></summary>
-        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-md mt-gutter-md">
-          <article class="rounded bg-light-surface-container-low p-gutter-sm">
-            <h3 class="font-label text-label-lg text-light-on-surface">١. أدخل العمليات</h3>
-            <p class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs">في لوحة <bdi dir="ltr">Input Processes</bdi> على اليسار، اكتب وقت الوصول <bdi dir="ltr">A</bdi> ووقت التنفيذ <bdi dir="ltr">B</bdi> لكل عملية. كل الأوقات بالمللي ثانية.</p>
-            <p class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs"><bdi dir="ltr">P1: A=0, B=5</bdi> تعني أن العملية تصل عند البداية وتحتاج ٥ مللي ثانية من المعالج.</p>
-          </article>
-          <article class="rounded bg-light-surface-container-low p-gutter-sm">
-            <h3 class="font-label text-label-lg text-light-on-surface">٢. اختر طريقة الجدولة</h3>
-            <p class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs"><bdi dir="ltr">FCFS</bdi>: الأسبق وصولًا أولًا. <bdi dir="ltr">SJN</bdi>: أقصر عملية من العمليات التي وصلت. <bdi dir="ltr">SRTF</bdi>: الأقصر وقتًا متبقيًا، ويمكن أن يوقف عملية مؤقتًا. <bdi dir="ltr">RR</bdi>: كل عملية تأخذ دورًا قصيرًا؛ غيّر <bdi dir="ltr">Time Quantum</bdi> من اللوحة اليسرى.</p>
-          </article>
-          <article class="rounded bg-light-surface-container-low p-gutter-sm">
-            <h3 class="font-label text-label-lg text-light-on-surface">٣. شغّل المحاكاة</h3>
-            <p class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs">اضغط <bdi dir="ltr">Run</bdi> للتشغيل، أو زر الخطوة للتقدم ١ مللي ثانية، أو حرّك <bdi dir="ltr">CPU Clock</bdi> للانتقال لوقت محدد. يبدأ العرض بمسار الطريقة المختارة؛ استخدم <bdi dir="ltr">Compare all</bdi> لإظهار كل المسارات.</p>
-          </article>
-          <article class="rounded bg-light-surface-container-low p-gutter-sm">
-            <h3 class="font-label text-label-lg text-light-on-surface">٤. اقرأ مخطط التنفيذ</h3>
-            <p class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs">كل لون يمثل عملية. الرقم مثل <bdi dir="ltr">P1 · 0–5</bdi> يوضح العملية ووقت تشغيلها. <bdi dir="ltr">IDLE</bdi> يعني أن المعالج كان ينتظر وصول عملية جاهزة. مرّر المؤشر على أي جزء لرؤية تفاصيله.</p>
-          </article>
-          <article class="rounded bg-light-surface-container-low p-gutter-sm">
-            <h3 class="font-label text-label-lg text-light-on-surface">٥. افهم الأرقام</h3>
-            <p class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs"><bdi dir="ltr">Waiting Time</bdi>: وقت انتظار العملية قبل استخدام المعالج. <bdi dir="ltr">Turnaround Time</bdi>: الوقت من وصولها حتى انتهائها، ويساوي <bdi dir="ltr">Completion − Arrival</bdi>. الرسم يقارن المتوسطات، والجدول يعرض كل عملية.</p>
-          </article>
-          <article class="rounded bg-light-surface-container-low p-gutter-sm">
-            <h3 class="font-label text-label-lg text-light-on-surface">٦. قارن واختر</h3>
-            <p class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs">قسم <bdi dir="ltr">Comparison</bdi> يوضح أقل متوسط انتظار وأقل متوسط زمن دوران. اضغط على النتيجة للانتقال إلى الطريقة الفائزة ومشاهدة مسارها وقياساتها.</p>
-          </article>
-        </div>
-      </details>
-
       <!-- ALGORITHM SELECTION -->
-      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-sm" aria-labelledby="algorithm-selection-heading">
+      <section class="order-1 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-sm" aria-labelledby="algorithm-selection-heading">
         <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
           <div>
-            <h2 id="algorithm-selection-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Algorithm Selection</h2>
-            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Enter process values on the left, choose an algorithm, then press Run to watch it execute.</p>
+            <h2 id="algorithm-selection-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">2. Choose an algorithm</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Select one algorithm to view its timeline, or compare all of them.</p>
           </div>
           <div id="algorithm-selector" role="group" aria-label="Select scheduling algorithm" class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-xs">
             <button type="button" class="algorithm-select-btn min-w-24 px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant text-left transition-colors duration-state-change hover:bg-light-surface-container-low" data-algo-select="fcfs" aria-pressed="false">
               <span class="block font-label text-label-lg">FCFS</span>
-              <span class="block font-body text-body-sm">First Come First Served</span>
+              <span class="block font-body text-body-sm">First come, first served</span>
             </button>
             <button type="button" class="algorithm-select-btn min-w-24 px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant text-left transition-colors duration-state-change hover:bg-light-surface-container-low" data-algo-select="sjn" aria-pressed="false">
               <span class="block font-label text-label-lg">SJN</span>
-              <span class="block font-body text-body-sm">Shortest Job Next</span>
+              <span class="block font-body text-body-sm">Shortest ready job</span>
             </button>
             <button type="button" class="algorithm-select-btn min-w-24 px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant text-left transition-colors duration-state-change hover:bg-light-surface-container-low" data-algo-select="srtf" aria-pressed="false">
               <span class="block font-label text-label-lg">SRTF</span>
-              <span class="block font-body text-body-sm">Shortest Remaining Time</span>
+              <span class="block font-body text-body-sm">Shortest remaining time</span>
             </button>
             <button type="button" class="algorithm-select-btn min-w-24 px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant text-left transition-colors duration-state-change hover:bg-light-surface-container-low" data-algo-select="rr" aria-pressed="false">
               <span class="block font-label text-label-lg">RR</span>
@@ -378,8 +332,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
         </header>
         <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-t border-light-outline-variant pt-gutter-sm">
-          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Gantt track view</span>
-          <div id="track-view-controls" role="group" aria-label="Gantt track view" class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Timeline view</span>
+          <div id="track-view-controls" role="group" aria-label="Algorithm timeline views" class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant">
             <button type="button" class="track-view-btn px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant font-label text-label-sm transition-colors duration-state-change" data-track-view="selected" aria-pressed="true">Selected algorithm</button>
             <button type="button" class="track-view-btn px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant font-label text-label-sm transition-colors duration-state-change" data-track-view="all" aria-pressed="false">Compare all</button>
           </div>
@@ -387,12 +341,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
 
       <!-- CENTERPIECE: SYNCHRONIZED EXECUTION TRACKS -->
-      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="order-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
         <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
           <div>
-            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Gantt Chart</h2>
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">4. Execution timeline</h2>
             <p id="gantt-description" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
-              Showing FCFS only. Hover a block for timing and metrics; choose Compare all above to see every algorithm.
+              Showing the FCFS timeline. Hover over a block for details, or choose "Compare all".
             </p>
           </div>
           <div id="process-legend" class="flex flex-wrap items-center gap-gutter-sm">
@@ -406,25 +360,33 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </section>
 
-      <!-- BOTTOM ASYMMETRIC COMPARISON DECK -->
-      <section class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-stretch">
+      <details class="order-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm">
+        <summary class="cursor-pointer font-headline text-title-sm text-light-on-surface">Comparison &amp; analytics <span class="font-body text-body-sm text-light-on-surface-variant">optional</span></summary>
+        <div class="mt-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Lowest average wait:</span>
+            <button type="button" id="winner-wait" dir="ltr" data-winner-algo="sjn" class="font-mono text-mono-md text-algo-sjn tabular-nums underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary" aria-label="Select the algorithm with the lowest average wait time">SJN</button>
+            <span class="font-label text-label-sm text-light-on-surface-variant mr-gutter-md">Lowest average turnaround:</span>
+            <button type="button" id="winner-tat" dir="ltr" data-winner-algo="sjn" class="font-mono text-mono-md text-algo-sjn tabular-nums underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary" aria-label="Select the algorithm with the lowest average turnaround time">SJN</button>
+          </div>
+          <section class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-stretch">
 
         <!-- LEFT: INTERACTIVE COMPARISON GRAPH (7 cols) -->
         <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="xl:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md h-full">
           <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
             <div>
-              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Performance Analytics</h2>
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Performance analytics</h2>
               <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
-                Compare waiting and turnaround time across algorithms and processes.
+                Compare waiting and turnaround times across algorithms and processes.
               </p>
             </div>
             <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
-              <div role="tablist" aria-label="Chart mode" class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant">
+              <div role="tablist" aria-label="Chart display mode" class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant">
                 <button role="tab" id="chart-tab-avg" aria-selected="true" tabindex="0" class="chart-mode-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm shadow-sm transition-colors duration-state-change">
-                  <span data-design-text-token="label-sm">Algorithm Averages</span>
+                  <span data-design-text-token="label-sm">Algorithm averages</span>
                 </button>
                 <button role="tab" id="chart-tab-proc" aria-selected="false" tabindex="-1" class="chart-mode-btn px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant font-label text-label-sm transition-colors duration-state-change hover:text-light-on-surface">
-                  <span data-design-text-token="label-sm">Per-Process</span>
+                  <span data-design-text-token="label-sm">Per process</span>
                 </button>
               </div>
             </div>
@@ -439,8 +401,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- RIGHT: PER-PROCESS TELEMETRY MATRIX (5 cols) -->
         <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="xl:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md h-full">
           <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
-            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Selected Algorithm Metrics</h2>
-            <div role="tablist" aria-label="Table algorithm" class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant">
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Selected algorithm metrics</h2>
+            <div role="tablist" aria-label="Select table algorithm" class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant">
               <button role="tab" data-algo="fcfs" aria-selected="true" class="table-algo-btn px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest text-algo-fcfs font-label text-label-sm shadow-sm">
                 <span data-design-text-token="label-sm">FCFS</span>
               </button>
@@ -461,10 +423,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
                 <tr>
                   <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant uppercase">
-                    <span data-design-text-token="label-sm">Proc</span>
+                    <span data-design-text-token="label-sm">Process</span>
                   </th>
                   <th scope="col" class="px-gutter-sm py-gutter-sm font-label text-label-sm text-light-on-surface-variant uppercase text-right">
-                    <span data-design-text-token="label-sm">Arr</span>
+                    <span data-design-text-token="label-sm">Arrival</span>
                   </th>
                   <th scope="col" class="px-gutter-sm py-gutter-sm font-label text-label-sm text-light-on-surface-variant uppercase text-right">
                     <span data-design-text-token="label-sm">Burst</span>
@@ -473,7 +435,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     <span data-design-text-token="label-sm">Wait</span>
                   </th>
                   <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant uppercase text-right">
-                    <span data-design-text-token="label-sm">TAT</span>
+                    <span data-design-text-token="label-sm">Turnaround</span>
                   </th>
                 </tr>
               </thead>
@@ -484,13 +446,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
 
           <footer id="telemetry-footer" class="mt-auto pt-gutter-sm border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm text-light-on-surface-variant">
-            <span class="font-body text-body-sm" data-design-text-token="body-sm">Metrics for: <strong id="telemetry-algo-name" class="font-mono text-mono-sm text-light-on-surface">FCFS</strong></span>
-            <span class="font-body text-body-sm" data-design-text-token="body-sm">Context switches: <strong id="ctx-switches" class="font-mono text-mono-sm text-light-on-surface">4</strong></span>
-            <span class="font-body text-body-sm" data-design-text-token="body-sm">Throughput: <strong id="throughput-val" class="font-mono text-mono-sm text-light-on-surface">0.18 proc/ms</strong></span>
+            <span class="font-body text-body-sm" data-design-text-token="body-sm">Algorithm: <strong id="telemetry-algo-name" dir="ltr" class="font-mono text-mono-sm text-light-on-surface">FCFS</strong></span>
+            <span class="font-body text-body-sm" data-design-text-token="body-sm">Context switches: <strong id="ctx-switches" dir="ltr" class="font-mono text-mono-sm text-light-on-surface">4</strong></span>
+            <span class="font-body text-body-sm" data-design-text-token="body-sm">Throughput: <strong id="throughput-val" dir="ltr" class="font-mono text-mono-sm text-light-on-surface">0.18 proc/ms</strong></span>
           </footer>
         </article>
 
-      </section>
+          </section>
+        </div>
+      </details>
     </main>
   </div>
   <div id="gantt-tooltip" role="tooltip" aria-live="polite"></div>
@@ -748,7 +712,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       function renderProcessList() {
         const list = document.getElementById('process-list');
-        document.getElementById('process-count').textContent = `${state.processes.length} active`;
+        document.getElementById('process-count').textContent = `${state.processes.length} processes`;
         list.innerHTML = '';
         state.processes.forEach((p, idx) => {
           const color = getProcColor(p.id);
@@ -762,12 +726,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="flex items-center gap-gutter-xs">
               <label class="flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant">
                 <span>A</span>
-                <input type="number" min="0" max="30" value="${p.arrival}" data-idx="${idx}" data-field="arrival" aria-label="${p.id} Arrival Time (A)" title="Arrival Time (A)"
+                <input type="number" min="0" max="30" value="${p.arrival}" data-idx="${idx}" data-field="arrival" aria-label="${p.id}: Arrival Time (A)" title="Arrival Time (A)"
                   class="proc-input w-12 px-1 py-0.5 text-right font-mono text-mono-sm rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface tabular-nums">
               </label>
               <label class="flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant">
                 <span>B</span>
-                <input type="number" min="1" max="30" value="${p.burst}" data-idx="${idx}" data-field="burst" aria-label="${p.id} Burst Time (B)" title="Burst Time (B)"
+                <input type="number" min="1" max="30" value="${p.burst}" data-idx="${idx}" data-field="burst" aria-label="${p.id}: Burst Time (B)" title="Burst Time (B)"
                   class="proc-input w-12 px-1 py-0.5 text-right font-mono text-mono-sm rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface tabular-nums">
               </label>
               <button type="button" data-remove="${idx}" aria-label="Remove ${p.id}"
@@ -817,13 +781,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const wEl = document.getElementById('winner-wait');
         wEl.className = `font-mono text-mono-md tabular-nums underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary ${bestWait.cls}`;
         wEl.dataset.winnerAlgo = bestWait.key.toLowerCase();
-        wEl.title = `Show ${bestWait.key} in the execution tracks and telemetry matrix`;
+        wEl.title = `Show ${bestWait.key} timeline and metrics`;
         wEl.textContent = `${bestWait.key} (${bestWait.res.avgWait.toFixed(2)} ms)`;
 
         const tEl = document.getElementById('winner-tat');
         tEl.className = `font-mono text-mono-md tabular-nums underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary ${bestTat.cls}`;
         tEl.dataset.winnerAlgo = bestTat.key.toLowerCase();
-        tEl.title = `Show ${bestTat.key} in the execution tracks and telemetry matrix`;
+        tEl.title = `Show ${bestTat.key} timeline and metrics`;
         tEl.textContent = `${bestTat.key} (${bestTat.res.avgTat.toFixed(2)} ms)`;
       }
 
@@ -848,18 +812,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       function renderOscilloscope(results, maxTime) {
         const container = document.getElementById('gantt-oscilloscope');
         const tracks = [
-          { key: 'FCFS', algoKey: 'fcfs', sub: 'Non-preemptive FIFO', res: results.fcfs, accent: 'text-algo-fcfs', hex: '#C2410C' },
-          { key: 'SJN', algoKey: 'sjn', sub: 'Shortest Job Next', res: results.sjn, accent: 'text-algo-sjn', hex: '#1D4ED8' },
-          { key: 'SRTF', algoKey: 'srtf', sub: 'Shortest Remaining Time First', res: results.srtf, accent: 'text-algo-srtf', hex: '#7C3AED' },
-          { key: 'Round Robin', algoKey: 'rr', sub: `Quantum q = ${state.quantum} ms`, res: results.rr, accent: 'text-algo-rr', hex: '#0F766E' }
+          { key: 'FCFS', algoKey: 'fcfs', sub: 'First come, first served', res: results.fcfs, accent: 'text-algo-fcfs', hex: '#C2410C' },
+          { key: 'SJN', algoKey: 'sjn', sub: 'Shortest ready job', res: results.sjn, accent: 'text-algo-sjn', hex: '#1D4ED8' },
+          { key: 'SRTF', algoKey: 'srtf', sub: 'Shortest remaining time', res: results.srtf, accent: 'text-algo-srtf', hex: '#7C3AED' },
+          { key: 'RR', algoKey: 'rr', sub: `Time quantum = <bdi dir="ltr">${state.quantum} ms</bdi>`, res: results.rr, accent: 'text-algo-rr', hex: '#0F766E' }
         ];
         const visibleTracks = state.trackView === 'all'
           ? tracks
           : tracks.filter(track => track.algoKey === state.tableAlgo);
         const selectedTrack = tracks.find(track => track.algoKey === state.tableAlgo);
         document.getElementById('gantt-description').textContent = state.trackView === 'all'
-          ? 'Compare every algorithm on the same timeline. Hover a block for timing and metrics.'
-          : `Showing ${selectedTrack.key} only. Hover a block for timing and metrics; choose Compare all above to see every algorithm.`;
+          ? 'All algorithms share the same timeline. Hover over any block to see its details.'
+          : `Showing ${selectedTrack.key} only. Hover over a block for details, or choose "Compare all".`;
 
         const playheadPct = (state.clock / maxTime) * 100;
         const tickStep = maxTime <= 12 ? 1 : 2;
@@ -885,7 +849,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             const activeRatio = seg.end > seg.start ? Math.max(0, (visibleEnd - seg.start) / (seg.end - seg.start)) : 1;
             if (seg.id === 'IDLE') {
               return `
-                <div data-pid="IDLE" data-algo="${tr.key}" data-start="${seg.start}" data-end="${seg.end}" style="width: ${widthPct}%" class="gantt-seg h-11 gantt-idle border-r-2 border-light-outline-variant flex items-center justify-center shrink-0 cursor-help" aria-label="${tr.key}: CPU idle from ${seg.start} to ${seg.end}; no process is ready">
+                <div data-pid="IDLE" data-algo="${tr.key}" data-start="${seg.start}" data-end="${seg.end}" style="width: ${widthPct}%" class="gantt-seg h-11 gantt-idle border-r-2 border-light-outline-variant flex items-center justify-center shrink-0 cursor-help" aria-label="${tr.key}: CPU idle from ${seg.start} to ${seg.end}">
                   <span class="font-mono text-mono-sm text-light-on-surface-variant font-semibold tracking-wider">IDLE</span>
                 </div>
               `;
@@ -918,13 +882,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">${tr.sub}</p>
                 </div>
                 <div class="flex items-center gap-gutter-sm font-mono text-mono-sm text-light-on-surface tabular-nums">
-                  <span>W: ${tr.res.avgWait.toFixed(1)}ms</span>
+                  <span>Wait: <bdi dir="ltr">${tr.res.avgWait.toFixed(1)} ms</bdi></span>
                   <span class="text-light-on-surface-variant">·</span>
-                  <span>T: ${tr.res.avgTat.toFixed(1)}ms</span>
+                  <span>Turnaround: <bdi dir="ltr">${tr.res.avgTat.toFixed(1)} ms</bdi></span>
                 </div>
               </div>
               <div class="md:col-span-9 relative">
-                <div class="w-full h-11 rounded bg-light-surface-container-low border border-light-outline-variant overflow-hidden flex relative">
+                <div dir="ltr" class="w-full h-11 rounded bg-light-surface-container-low border border-light-outline-variant overflow-hidden flex relative">
                   ${bars}
                   ${gridLines}
                   <div style="left: ${playheadPct}%" class="absolute top-0 bottom-0 w-0.5 bg-light-on-surface pointer-events-none z-10"></div>
@@ -935,7 +899,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }).join('') + `
           <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md">
             <div class="hidden md:block md:col-span-3"></div>
-            <div class="md:col-span-9 relative h-5 font-mono text-mono-sm text-light-on-surface-variant tabular-nums pt-gutter-xs border-t border-light-outline-variant">
+            <div dir="ltr" class="md:col-span-9 relative h-5 font-mono text-mono-sm text-light-on-surface-variant tabular-nums pt-gutter-xs border-t border-light-outline-variant">
               ${axisLabels}
             </div>
           </div>
@@ -948,7 +912,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             highlightProcess();
             const tooltip = document.getElementById('gantt-tooltip');
             tooltip.textContent = block.dataset.pid === 'IDLE'
-              ? `${block.dataset.algo} · IDLE\nStart: ${block.dataset.start} ms  |  End: ${block.dataset.end} ms\nCPU idle: no process was ready`
+              ? `${block.dataset.algo} · IDLE\nStart: ${block.dataset.start} ms  |  End: ${block.dataset.end} ms\nThe CPU was waiting for a ready process`
               : `${block.dataset.algo} · ${block.dataset.pid}\nStart: ${block.dataset.start} ms  |  End: ${block.dataset.end} ms\nWaiting: ${block.dataset.wait} ms  |  Turnaround: ${block.dataset.tat} ms`;
             tooltip.style.display = 'block';
             positionTooltip(e);
@@ -997,7 +961,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             { label: 'FCFS', wait: results.fcfs.avgWait, tat: results.fcfs.avgTat, color: '#C2410C' },
             { label: 'SJN', wait: results.sjn.avgWait, tat: results.sjn.avgTat, color: '#1D4ED8' },
             { label: 'SRTF', wait: results.srtf.avgWait, tat: results.srtf.avgTat, color: '#7C3AED' },
-            { label: 'Round Robin', wait: results.rr.avgWait, tat: results.rr.avgTat, color: '#0F766E' }
+            { label: 'RR', wait: results.rr.avgWait, tat: results.rr.avgTat, color: '#0F766E' }
           ];
           const maxVal = Math.max(1, ...items.map(i => Math.max(i.wait, i.tat))) * 1.18;
           const W = 560, H = 230, padL = 44, padR = 20, padT = 24, padB = 38;
@@ -1035,8 +999,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           wrap.innerHTML = `
             <div class="w-full flex flex-col gap-gutter-sm">
               <div class="flex items-center justify-end gap-gutter-md font-label text-label-sm text-light-on-surface-variant">
-                <span class="inline-flex items-center gap-gutter-xs"><span class="w-3 h-3 rounded-sm bg-light-on-surface-variant opacity-50"></span>Avg Waiting Time</span>
-                <span class="inline-flex items-center gap-gutter-xs"><span class="w-3 h-3 rounded-sm bg-light-on-surface-variant"></span>Avg Turnaround Time</span>
+                <span class="inline-flex items-center gap-gutter-xs"><span class="w-3 h-3 rounded-sm bg-light-on-surface-variant opacity-50"></span>Average waiting time</span>
+                <span class="inline-flex items-center gap-gutter-xs"><span class="w-3 h-3 rounded-sm bg-light-on-surface-variant"></span>Average turnaround time</span>
               </div>
               <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto" role="img" aria-label="Average waiting and turnaround time comparison">
                 ${gridLines}
@@ -1094,7 +1058,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="inline-flex items-center gap-gutter-xs"><span class="w-2.5 h-2.5 rounded-full bg-algo-sjn"></span>SJN</span>
                 <span class="inline-flex items-center gap-gutter-xs"><span class="w-2.5 h-2.5 rounded-full bg-algo-srtf"></span>SRTF</span>
                 <span class="inline-flex items-center gap-gutter-xs"><span class="w-2.5 h-2.5 rounded-full bg-algo-rr"></span>RR</span>
-                <span>(Waiting Time ms)</span>
+                <span>(Waiting time in milliseconds)</span>
               </div>
               <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto" role="img" aria-label="Per-process waiting time comparison">
                 ${gridLines}
@@ -1172,13 +1136,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </td>
               <td class="px-gutter-sm py-gutter-sm font-mono text-mono-md text-light-on-surface-variant text-right tabular-nums" data-design-text-token="mono-md">${m.arrival}</td>
               <td class="px-gutter-sm py-gutter-sm font-mono text-mono-md text-light-on-surface-variant text-right tabular-nums" data-design-text-token="mono-md">${m.burst}</td>
-              <td class="px-gutter-sm py-gutter-sm font-mono text-mono-md text-light-on-surface text-right tabular-nums" data-design-text-token="mono-md">${m.wait} ms</td>
-              <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface text-right tabular-nums" data-design-text-token="mono-md">${m.tat} ms</td>
+              <td class="px-gutter-sm py-gutter-sm font-mono text-mono-md text-light-on-surface text-right tabular-nums" data-design-text-token="mono-md"><bdi dir="ltr">${m.wait} ms</bdi></td>
+              <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface text-right tabular-nums" data-design-text-token="mono-md"><bdi dir="ltr">${m.tat} ms</bdi></td>
             </tr>
           `;
         }).join('');
 
-        document.getElementById('telemetry-algo-name').textContent = res.name;
+        document.getElementById('telemetry-algo-name').textContent = res.name === 'Round Robin' ? 'RR' : res.name;
         document.getElementById('ctx-switches').textContent = res.switches;
         document.getElementById('throughput-val').textContent = `${res.throughput.toFixed(2)} proc/ms`;
       }
