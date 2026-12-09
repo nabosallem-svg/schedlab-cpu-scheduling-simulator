@@ -13,10 +13,10 @@ globalThis.tailwind.config = {
       colors: {
         'algo-fcfs': '#3B7054',
         'algo-sjn': '#3B7770',
-        'algo-srtf': '#667847',
+        'algo-srtf': '#A16207',
         'algo-rr': '#356B5C',
         'success': '#3D6650',
-        'warning': '#536A3D',
+        'warning': '#A16207',
         'light-primary': '#3B7054',
         'light-on-primary': '#FFFFFF',
         'light-primary-container': '#DCEAE0',
@@ -487,7 +487,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         { bg: 'bg-light-primary', text: 'text-light-on-primary', hex: '#3B7054' },
         { bg: 'bg-light-secondary', text: 'text-light-on-secondary', hex: '#3B7770' },
         { bg: 'bg-algo-rr', text: 'text-light-on-primary', hex: '#356B5C' },
-        { bg: 'bg-warning', text: 'text-light-on-primary', hex: '#536A3D' },
+        { bg: 'bg-warning', text: 'text-light-on-primary', hex: '#A16207' },
         { bg: 'bg-light-tertiary', text: 'text-light-on-tertiary', hex: '#667847' },
         { bg: 'bg-success', text: 'text-light-on-primary', hex: '#3D6650' },
         { bg: 'bg-light-primary-container', text: 'text-light-on-primary-container', hex: '#DCEAE0' }
@@ -814,7 +814,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const tracks = [
           { key: 'FCFS', algoKey: 'fcfs', sub: 'First come, first served', res: results.fcfs, accent: 'text-algo-fcfs', hex: '#3B7054' },
           { key: 'SJN', algoKey: 'sjn', sub: 'Shortest ready job', res: results.sjn, accent: 'text-algo-sjn', hex: '#3B7770' },
-          { key: 'SRTF', algoKey: 'srtf', sub: 'Shortest remaining time', res: results.srtf, accent: 'text-algo-srtf', hex: '#667847' },
+          { key: 'SRTF', algoKey: 'srtf', sub: 'Shortest remaining time', res: results.srtf, accent: 'text-algo-srtf', hex: '#A16207' },
           { key: 'RR', algoKey: 'rr', sub: `Time quantum = <bdi dir="ltr">${state.quantum} ms</bdi>`, res: results.rr, accent: 'text-algo-rr', hex: '#356B5C' }
         ];
         const visibleTracks = state.trackView === 'all'
@@ -960,7 +960,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           const items = [
             { label: 'FCFS', wait: results.fcfs.avgWait, tat: results.fcfs.avgTat, color: '#3B7054' },
             { label: 'SJN', wait: results.sjn.avgWait, tat: results.sjn.avgTat, color: '#3B7770' },
-            { label: 'SRTF', wait: results.srtf.avgWait, tat: results.srtf.avgTat, color: '#667847' },
+            { label: 'SRTF', wait: results.srtf.avgWait, tat: results.srtf.avgTat, color: '#A16207' },
             { label: 'RR', wait: results.rr.avgWait, tat: results.rr.avgTat, color: '#356B5C' }
           ];
           const maxVal = Math.max(1, ...items.map(i => Math.max(i.wait, i.tat))) * 1.18;
@@ -1036,7 +1036,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             const vals = [
               { v: results.fcfs.metrics[p.id]?.wait || 0, c: '#3B7054' },
               { v: results.sjn.metrics[p.id]?.wait || 0, c: '#3B7770' },
-              { v: results.srtf.metrics[p.id]?.wait || 0, c: '#667847' },
+              { v: results.srtf.metrics[p.id]?.wait || 0, c: '#A16207' },
               { v: results.rr.metrics[p.id]?.wait || 0, c: '#356B5C' }
             ];
             const rects = vals.map((d, j) => {
