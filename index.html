@@ -1,0 +1,1318 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SchedLab — CPU Process Scheduling Simulator</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="data.js"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'algo-fcfs': '#C2410C',
+        'algo-sjn': '#1D4ED8',
+        'algo-srtf': '#7C3AED',
+        'algo-rr': '#0F766E',
+        'success': '#15803D',
+        'warning': '#B45309',
+        'light-primary': '#9B2F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C2410C',
+        'light-on-primary-container': '#FFECE7',
+        'light-secondary': '#1D4ED8',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#4069F2',
+        'light-on-secondary-container': '#FFFBFF',
+        'light-tertiary': '#0051AF',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#0069DE',
+        'light-on-tertiary-container': '#ECF0FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F5',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F5',
+        'light-surface-dim': '#DBDAD6',
+        'light-surface-bright': '#FBF9F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3EF',
+        'light-surface-container': '#EFEEEA',
+        'light-surface-container-high': '#EAE8E4',
+        'light-surface-container-highest': '#E4E2DE',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#FFDBD0',
+        'light-on-surface-variant': '#59413A',
+        'light-outline': '#8D7168',
+        'light-outline-variant': '#E1BFB5',
+        'light-inverse-surface': '#30312E',
+        'light-inverse-on-surface': '#F2F0ED',
+        'light-inverse-primary': '#FFB59D',
+        'dark-primary': '#FFB59D',
+        'dark-on-primary': '#5D1800',
+        'dark-primary-container': '#C2410C',
+        'dark-on-primary-container': '#FFECE7',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#002682',
+        'dark-secondary-container': '#0040CB',
+        'dark-on-secondary-container': '#B2C0FF',
+        'dark-tertiary': '#ADC6FF',
+        'dark-on-tertiary': '#002E69',
+        'dark-tertiary-container': '#0069DE',
+        'dark-on-tertiary-container': '#ECF0FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131412',
+        'dark-on-background': '#E4E2DE',
+        'dark-surface': '#131412',
+        'dark-surface-dim': '#131412',
+        'dark-surface-bright': '#393937',
+        'dark-surface-container-lowest': '#0E0E0D',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E4E2DE',
+        'dark-surface-variant': '#59413A',
+        'dark-on-surface-variant': '#E1BFB5',
+        'dark-outline': '#A88A81',
+        'dark-outline-variant': '#59413A',
+        'dark-inverse-surface': '#E4E2DE',
+        'dark-inverse-on-surface': '#30312E',
+        'dark-inverse-primary': '#AC3400',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '28px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Rubik"', 'sans-serif'],
+        'label': ['"Rubik"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'chart-update': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'chart-update': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'chart-update': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;family=Rubik:wght@400;500&amp;family=Geist+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .gantt-idle {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 5px,
+        rgba(141, 113, 104, 0.16) 5px,
+        rgba(141, 113, 104, 0.16) 10px
+      );
+    }
+    #gantt-tooltip {
+      position: fixed;
+      z-index: 50;
+      display: none;
+      max-width: 250px;
+      padding: 9px 12px;
+      border: 1px solid #8D7168;
+      border-radius: 8px;
+      background: #1B1C1A;
+      color: #FBF9F5;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      font: 12px/1.6 Rubik, sans-serif;
+      white-space: pre-line;
+      pointer-events: none;
+    }
+    .execution-track {
+      border-radius: 10px;
+      outline: 2px solid transparent;
+      outline-offset: 3px;
+      transition: background-color 120ms ease-out, outline-color 120ms ease-out;
+    }
+    .execution-track.track-highlight {
+      outline-color: var(--track-accent);
+      background: rgba(155, 47, 0, 0.035);
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] w-full flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- LEFT VERTICAL PATCHBAY RAIL -->
+    <aside class="w-full lg:w-80 shrink-0 bg-light-surface-container-low border-b lg:border-b-0 lg:border-r border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Brand / Instrument Title -->
+      <header class="flex items-start justify-between gap-gutter-sm pb-gutter-md border-b border-light-outline-variant">
+        <div>
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-light-primary text-headline-md" aria-hidden="true">memory</span>
+            <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">SchedLab</h1>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs" data-design-text-token="body-sm">
+            CPU Scheduling Oscilloscope
+          </p>
+        </div>
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant font-mono text-mono-sm" data-design-text-token="mono-sm">
+          4-ALGO
+        </span>
+      </header>
+
+      <!-- Example Presets -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Workload Examples</h2>
+        </div>
+        <div class="grid grid-cols-1 gap-gutter-xs" id="preset-buttons">
+          <button type="button" data-preset="project" class="preset-btn text-left px-gutter-md py-gutter-sm rounded border border-light-primary bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg flex items-center justify-between transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Project Dataset</span>
+            <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">From scheduler</span>
+          </button>
+          <button type="button" data-preset="convoy" class="preset-btn text-left px-gutter-md py-gutter-sm rounded border border-light-primary bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg flex items-center justify-between transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Convoy Effect</span>
+            <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">P1=12ms</span>
+          </button>
+          <button type="button" data-preset="burst" class="preset-btn text-left px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-lg flex items-center justify-between transition-colors duration-state-change hover:text-light-on-surface">
+            <span data-design-text-token="label-lg">Short-Burst Mix</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">5 jobs</span>
+          </button>
+          <button type="button" data-preset="timeshare" class="preset-btn text-left px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-lg flex items-center justify-between transition-colors duration-state-change hover:text-light-on-surface">
+            <span data-design-text-token="label-lg">Time-Sharing</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Staggered</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Round Robin Quantum Dial -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex items-center justify-between gap-gutter-xs">
+        <div class="min-w-0">
+          <p class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">RR Time Quantum</p>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Preemption slice</p>
+        </div>
+        <div class="flex items-center gap-gutter-xs shrink-0">
+          <button id="quantum-dec" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Decrease time quantum" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">remove</span>
+          </button>
+          <span id="quantum-val" class="w-10 text-center font-mono text-mono-md text-algo-rr tabular-nums" data-design-text-token="mono-md">2 ms</span>
+          <button id="quantum-inc" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Increase time quantum" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">add</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Process Patchbay Queue -->
+      <section class="flex-1 flex flex-col gap-gutter-sm min-h-0">
+        <div class="flex items-center justify-between">
+          <h2 class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Input Processes</h2>
+          <span id="process-count" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">4 active</span>
+        </div>
+        <p class="font-body text-body-sm text-light-on-surface-variant" title="A means Arrival Time; B means Burst Time">
+          Enter Arrival Time (A) and Burst Time (B) for each process below.
+        </p>
+
+        <div id="process-list" class="flex flex-col gap-gutter-xs">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="pt-gutter-xs flex items-center gap-gutter-sm">
+          <button id="add-process-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">Add Process</span>
+          </button>
+          <button id="reset-queue-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container">
+            <span data-design-text-token="label-lg">Reset</span>
+          </button>
+        </div>
+      </section>
+    </aside>
+
+    <!-- RIGHT MAIN INSTRUMENT DECK -->
+    <main class="flex-1 min-w-0 p-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- TOP CHRONOMETER & VERDICT BAR -->
+      <header class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-wrap items-center justify-between gap-gutter-md">
+        <!-- Playback & Clock Scrubber -->
+        <div class="flex items-center gap-gutter-md flex-wrap">
+          <div class="flex items-center gap-gutter-xs">
+            <h2 class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Simulation</h2>
+            <button id="play-pause-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary-container">
+              <span id="play-icon" class="material-symbols-outlined text-title-sm" aria-hidden="true">play_arrow</span>
+              <span id="play-label" data-design-text-token="label-lg">Run</span>
+            </button>
+            <button id="step-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Step forward 1 ms" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">skip_next</span>
+            </button>
+            <button id="rewind-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Reset clock to 0" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">replay</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">CPU Clock</span>
+            <input id="clock-scrubber" type="range" min="0" max="24" value="24" class="w-36 accent-light-primary cursor-pointer" aria-label="CPU clock scrubber">
+            <span id="clock-readout" class="font-mono text-mono-md text-light-on-surface tabular-nums w-20" data-design-text-token="mono-md">t = 24 ms</span>
+          </div>
+        </div>
+
+        <!-- Live Efficiency Verdict -->
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Comparison</h2>
+          <div class="flex items-center gap-gutter-md flex-wrap">
+            <div class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Lowest Wait:</span>
+              <button type="button" id="winner-wait" data-winner-algo="sjn" class="font-mono text-mono-md text-algo-sjn tabular-nums underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary" aria-label="Select the algorithm with the lowest average waiting time">SJN (4.00 ms)</button>
+            </div>
+            <div class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Lowest Turnaround:</span>
+              <button type="button" id="winner-tat" data-winner-algo="sjn" class="font-mono text-mono-md text-algo-sjn tabular-nums underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary" aria-label="Select the algorithm with the lowest average turnaround time">SJN (10.00 ms)</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <details open dir="rtl" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm">
+        <summary class="cursor-pointer font-headline text-title-sm text-light-on-surface">دليل سريع للمبتدئين <span class="font-body text-body-sm text-light-on-surface-variant">— من إدخال العمليات إلى فهم النتائج</span></summary>
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-md mt-gutter-md">
+          <article class="rounded bg-light-surface-container-low p-gutter-sm">
+            <h3 class="font-label text-label-lg text-light-on-surface">١. أدخل العمليات</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs">في لوحة <bdi dir="ltr">Input Processes</bdi> على اليسار، اكتب وقت الوصول <bdi dir="ltr">A</bdi> ووقت التنفيذ <bdi dir="ltr">B</bdi> لكل عملية. كل الأوقات بالمللي ثانية.</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs"><bdi dir="ltr">P1: A=0, B=5</bdi> تعني أن العملية تصل عند البداية وتحتاج ٥ مللي ثانية من المعالج.</p>
+          </article>
+          <article class="rounded bg-light-surface-container-low p-gutter-sm">
+            <h3 class="font-label text-label-lg text-light-on-surface">٢. اختر طريقة الجدولة</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs"><bdi dir="ltr">FCFS</bdi>: الأسبق وصولًا أولًا. <bdi dir="ltr">SJN</bdi>: أقصر عملية من العمليات التي وصلت. <bdi dir="ltr">SRTF</bdi>: الأقصر وقتًا متبقيًا، ويمكن أن يوقف عملية مؤقتًا. <bdi dir="ltr">RR</bdi>: كل عملية تأخذ دورًا قصيرًا؛ غيّر <bdi dir="ltr">Time Quantum</bdi> من اللوحة اليسرى.</p>
+          </article>
+          <article class="rounded bg-light-surface-container-low p-gutter-sm">
+            <h3 class="font-label text-label-lg text-light-on-surface">٣. شغّل المحاكاة</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs">اضغط <bdi dir="ltr">Run</bdi> للتشغيل، أو زر الخطوة للتقدم ١ مللي ثانية، أو حرّك <bdi dir="ltr">CPU Clock</bdi> للانتقال لوقت محدد. يبدأ العرض بمسار الطريقة المختارة؛ استخدم <bdi dir="ltr">Compare all</bdi> لإظهار كل المسارات.</p>
+          </article>
+          <article class="rounded bg-light-surface-container-low p-gutter-sm">
+            <h3 class="font-label text-label-lg text-light-on-surface">٤. اقرأ مخطط التنفيذ</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs">كل لون يمثل عملية. الرقم مثل <bdi dir="ltr">P1 · 0–5</bdi> يوضح العملية ووقت تشغيلها. <bdi dir="ltr">IDLE</bdi> يعني أن المعالج كان ينتظر وصول عملية جاهزة. مرّر المؤشر على أي جزء لرؤية تفاصيله.</p>
+          </article>
+          <article class="rounded bg-light-surface-container-low p-gutter-sm">
+            <h3 class="font-label text-label-lg text-light-on-surface">٥. افهم الأرقام</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs"><bdi dir="ltr">Waiting Time</bdi>: وقت انتظار العملية قبل استخدام المعالج. <bdi dir="ltr">Turnaround Time</bdi>: الوقت من وصولها حتى انتهائها، ويساوي <bdi dir="ltr">Completion − Arrival</bdi>. الرسم يقارن المتوسطات، والجدول يعرض كل عملية.</p>
+          </article>
+          <article class="rounded bg-light-surface-container-low p-gutter-sm">
+            <h3 class="font-label text-label-lg text-light-on-surface">٦. قارن واختر</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs">قسم <bdi dir="ltr">Comparison</bdi> يوضح أقل متوسط انتظار وأقل متوسط زمن دوران. اضغط على النتيجة للانتقال إلى الطريقة الفائزة ومشاهدة مسارها وقياساتها.</p>
+          </article>
+        </div>
+      </details>
+
+      <!-- ALGORITHM SELECTION -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-sm" aria-labelledby="algorithm-selection-heading">
+        <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 id="algorithm-selection-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Algorithm Selection</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Enter process values on the left, choose an algorithm, then press Run to watch it execute.</p>
+          </div>
+          <div id="algorithm-selector" role="group" aria-label="Select scheduling algorithm" class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-xs">
+            <button type="button" class="algorithm-select-btn min-w-24 px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant text-left transition-colors duration-state-change hover:bg-light-surface-container-low" data-algo-select="fcfs" aria-pressed="false">
+              <span class="block font-label text-label-lg">FCFS</span>
+              <span class="block font-body text-body-sm">First Come First Served</span>
+            </button>
+            <button type="button" class="algorithm-select-btn min-w-24 px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant text-left transition-colors duration-state-change hover:bg-light-surface-container-low" data-algo-select="sjn" aria-pressed="false">
+              <span class="block font-label text-label-lg">SJN</span>
+              <span class="block font-body text-body-sm">Shortest Job Next</span>
+            </button>
+            <button type="button" class="algorithm-select-btn min-w-24 px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant text-left transition-colors duration-state-change hover:bg-light-surface-container-low" data-algo-select="srtf" aria-pressed="false">
+              <span class="block font-label text-label-lg">SRTF</span>
+              <span class="block font-body text-body-sm">Shortest Remaining Time</span>
+            </button>
+            <button type="button" class="algorithm-select-btn min-w-24 px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant text-left transition-colors duration-state-change hover:bg-light-surface-container-low" data-algo-select="rr" aria-pressed="false">
+              <span class="block font-label text-label-lg">RR</span>
+              <span class="block font-body text-body-sm">Round Robin</span>
+            </button>
+          </div>
+        </header>
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-t border-light-outline-variant pt-gutter-sm">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Gantt track view</span>
+          <div id="track-view-controls" role="group" aria-label="Gantt track view" class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant">
+            <button type="button" class="track-view-btn px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant font-label text-label-sm transition-colors duration-state-change" data-track-view="selected" aria-pressed="true">Selected algorithm</button>
+            <button type="button" class="track-view-btn px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant font-label text-label-sm transition-colors duration-state-change" data-track-view="all" aria-pressed="false">Compare all</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CENTERPIECE: SYNCHRONIZED EXECUTION TRACKS -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Gantt Chart</h2>
+            <p id="gantt-description" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+              Showing FCFS only. Hover a block for timing and metrics; choose Compare all above to see every algorithm.
+            </p>
+          </div>
+          <div id="process-legend" class="flex flex-wrap items-center gap-gutter-sm">
+            <!-- Populated by JS -->
+          </div>
+        </header>
+
+        <!-- 3 Synchronized Gantt Tracks -->
+        <div id="gantt-oscilloscope" class="flex flex-col gap-gutter-md relative">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- BOTTOM ASYMMETRIC COMPARISON DECK -->
+      <section class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-stretch">
+
+        <!-- LEFT: INTERACTIVE COMPARISON GRAPH (7 cols) -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="xl:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md h-full">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Performance Analytics</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                Compare waiting and turnaround time across algorithms and processes.
+              </p>
+            </div>
+            <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+              <div role="tablist" aria-label="Chart mode" class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant">
+                <button role="tab" id="chart-tab-avg" aria-selected="true" tabindex="0" class="chart-mode-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm shadow-sm transition-colors duration-state-change">
+                  <span data-design-text-token="label-sm">Algorithm Averages</span>
+                </button>
+                <button role="tab" id="chart-tab-proc" aria-selected="false" tabindex="-1" class="chart-mode-btn px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant font-label text-label-sm transition-colors duration-state-change hover:text-light-on-surface">
+                  <span data-design-text-token="label-sm">Per-Process</span>
+                </button>
+              </div>
+            </div>
+          </header>
+
+          <!-- SVG Chart Container -->
+          <div id="comparison-chart-wrap" class="flex-1 min-h-64 flex items-center justify-center">
+            <!-- Populated by JS -->
+          </div>
+        </article>
+
+        <!-- RIGHT: PER-PROCESS TELEMETRY MATRIX (5 cols) -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="xl:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md h-full">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Selected Algorithm Metrics</h2>
+            <div role="tablist" aria-label="Table algorithm" class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant">
+              <button role="tab" data-algo="fcfs" aria-selected="true" class="table-algo-btn px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest text-algo-fcfs font-label text-label-sm shadow-sm">
+                <span data-design-text-token="label-sm">FCFS</span>
+              </button>
+              <button role="tab" data-algo="sjn" aria-selected="false" class="table-algo-btn px-gutter-sm py-gutter-xs rounded-full text-light-on-surface-variant font-label text-label-sm hover:text-light-on-surface">
+                <span data-design-text-token="label-sm">SJN</span>
+              </button>
+              <button role="tab" data-algo="srtf" aria-selected="false" class="table-algo-btn px-gutter-sm py-gutter-xs rounded-full text-light-on-surface-variant font-label text-label-sm hover:text-light-on-surface">
+                <span data-design-text-token="label-sm">SRTF</span>
+              </button>
+              <button role="tab" data-algo="rr" aria-selected="false" class="table-algo-btn px-gutter-sm py-gutter-xs rounded-full text-light-on-surface-variant font-label text-label-sm hover:text-light-on-surface">
+                <span data-design-text-token="label-sm">RR</span>
+              </button>
+            </div>
+          </header>
+
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant uppercase">
+                    <span data-design-text-token="label-sm">Proc</span>
+                  </th>
+                  <th scope="col" class="px-gutter-sm py-gutter-sm font-label text-label-sm text-light-on-surface-variant uppercase text-right">
+                    <span data-design-text-token="label-sm">Arr</span>
+                  </th>
+                  <th scope="col" class="px-gutter-sm py-gutter-sm font-label text-label-sm text-light-on-surface-variant uppercase text-right">
+                    <span data-design-text-token="label-sm">Burst</span>
+                  </th>
+                  <th scope="col" class="px-gutter-sm py-gutter-sm font-label text-label-sm text-light-on-surface-variant uppercase text-right">
+                    <span data-design-text-token="label-sm">Wait</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant uppercase text-right">
+                    <span data-design-text-token="label-sm">TAT</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="telemetry-tbody" class="divide-y divide-light-outline-variant">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <footer id="telemetry-footer" class="mt-auto pt-gutter-sm border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm text-light-on-surface-variant">
+            <span class="font-body text-body-sm" data-design-text-token="body-sm">Metrics for: <strong id="telemetry-algo-name" class="font-mono text-mono-sm text-light-on-surface">FCFS</strong></span>
+            <span class="font-body text-body-sm" data-design-text-token="body-sm">Context switches: <strong id="ctx-switches" class="font-mono text-mono-sm text-light-on-surface">4</strong></span>
+            <span class="font-body text-body-sm" data-design-text-token="body-sm">Throughput: <strong id="throughput-val" class="font-mono text-mono-sm text-light-on-surface">0.18 proc/ms</strong></span>
+          </footer>
+        </article>
+
+      </section>
+    </main>
+  </div>
+  <div id="gantt-tooltip" role="tooltip" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const PRESETS = {
+        convoy: [
+          { id: 'P1', arrival: 0, burst: 12 },
+          { id: 'P2', arrival: 1, burst: 3 },
+          { id: 'P3', arrival: 2, burst: 2 },
+          { id: 'P4', arrival: 3, burst: 4 }
+        ],
+        burst: [
+          { id: 'P1', arrival: 0, burst: 5 },
+          { id: 'P2', arrival: 1, burst: 2 },
+          { id: 'P3', arrival: 2, burst: 7 },
+          { id: 'P4', arrival: 3, burst: 1 },
+          { id: 'P5', arrival: 4, burst: 4 }
+        ],
+        timeshare: [
+          { id: 'P1', arrival: 0, burst: 6 },
+          { id: 'P2', arrival: 2, burst: 5 },
+          { id: 'P3', arrival: 4, burst: 4 },
+          { id: 'P4', arrival: 6, burst: 3 }
+        ]
+      };
+
+      const PROC_COLORS = [
+        { bg: 'bg-light-primary', text: 'text-light-on-primary', hex: '#9B2F00' },
+        { bg: 'bg-light-secondary', text: 'text-light-on-secondary', hex: '#1D4ED8' },
+        { bg: 'bg-algo-rr', text: 'text-light-on-primary', hex: '#0F766E' },
+        { bg: 'bg-warning', text: 'text-light-on-primary', hex: '#B45309' },
+        { bg: 'bg-light-tertiary', text: 'text-light-on-tertiary', hex: '#0051AF' },
+        { bg: 'bg-success', text: 'text-light-on-primary', hex: '#15803D' },
+        { bg: 'bg-light-primary-container', text: 'text-light-on-primary-container', hex: '#C2410C' }
+      ];
+
+      const projectAlgorithm = window.SIM_DATA?.algorithms?.find(a => a.name === 'FCFS');
+      const projectOrder = new Map((projectAlgorithm?.gantt || [])
+        .filter(slice => slice.pid !== 0)
+        .map((slice, index) => [slice.pid, index]));
+      const projectProcesses = (projectAlgorithm?.processes || [])
+        .map(p => ({ id: `P${p.pid}`, arrival: p.arrival, burst: p.burst }))
+        .sort((a, b) => (projectOrder.get(Number(a.id.slice(1))) ?? 0) - (projectOrder.get(Number(b.id.slice(1))) ?? 0));
+      PRESETS.project = projectProcesses.length ? projectProcesses : PRESETS.convoy;
+
+      let state = {
+        preset: 'project',
+        processes: JSON.parse(JSON.stringify(PRESETS.project)),
+        quantum: window.SIM_DATA?.quantum || 2,
+        tableAlgo: 'fcfs',
+        trackView: 'selected',
+        chartMode: 'avg',
+        highlightedAlgo: 'fcfs',
+        hoveredPid: null,
+        clock: 999,
+        playing: false,
+        timer: null
+      };
+      document.getElementById('quantum-val').textContent = `${state.quantum} ms`;
+      document.querySelectorAll('.preset-btn').forEach(button => {
+        const active = button.dataset.preset === state.preset;
+        button.classList.toggle('border-light-primary', active);
+        button.classList.toggle('border-light-outline-variant', !active);
+        button.classList.toggle('text-light-on-surface', active);
+        button.classList.toggle('text-light-on-surface-variant', !active);
+      });
+
+      function stopPlayback() {
+        if (state.timer !== null) clearInterval(state.timer);
+        state.timer = null;
+        state.playing = false;
+        document.getElementById('play-icon').textContent = 'play_arrow';
+        document.getElementById('play-label').textContent = 'Run';
+      }
+
+      function getProcColor(pid) {
+        const idx = Math.max(0, state.processes.findIndex(p => p.id === pid));
+        return PROC_COLORS[idx % PROC_COLORS.length];
+      }
+
+      // --- SCHEDULING ALGORITHMS ---
+      function simulateFCFS(procs) {
+        const sorted = [...procs].sort((a, b) => a.arrival - b.arrival);
+        const segments = [];
+        const metrics = {};
+        let t = 0;
+        for (const p of sorted) {
+          if (t < p.arrival) {
+            segments.push({ id: 'IDLE', start: t, end: p.arrival });
+            t = p.arrival;
+          }
+          const start = t;
+          const end = t + p.burst;
+          segments.push({ id: p.id, start, end });
+          t = end;
+          const tat = end - p.arrival;
+          const wait = tat - p.burst;
+          metrics[p.id] = { arrival: p.arrival, burst: p.burst, wait, tat, finish: end };
+        }
+        return summarize('FCFS', segments, metrics, t);
+      }
+
+      function simulateSJN(procs) {
+        const remaining = procs.map(p => ({ ...p, done: false }));
+        const segments = [];
+        const metrics = {};
+        let t = 0;
+        let completed = 0;
+        while (completed < remaining.length) {
+          const ready = remaining.filter(p => !p.done && p.arrival <= t);
+          if (ready.length === 0) {
+            const nextArr = Math.min(...remaining.filter(p => !p.done).map(p => p.arrival));
+            segments.push({ id: 'IDLE', start: t, end: nextArr });
+            t = nextArr;
+            continue;
+          }
+          ready.sort((a, b) => a.burst - b.burst || a.arrival - b.arrival);
+          const p = ready[0];
+          const start = t;
+          const end = t + p.burst;
+          segments.push({ id: p.id, start, end });
+          t = end;
+          p.done = true;
+          completed++;
+          const tat = end - p.arrival;
+          const wait = tat - p.burst;
+          metrics[p.id] = { arrival: p.arrival, burst: p.burst, wait, tat, finish: end };
+        }
+        return summarize('SJN', segments, metrics, t);
+      }
+
+      function simulateRR(procs, quantum) {
+        const items = procs
+          .map((p, order) => ({ ...p, rem: p.burst, order }))
+          .sort((a, b) => a.arrival - b.arrival || a.order - b.order);
+        const segments = [];
+        const metrics = {};
+        const queue = [];
+        let t = 0;
+        let idx = 0;
+
+        while (queue.length > 0 || idx < items.length) {
+          if (queue.length === 0 && idx < items.length && items[idx].arrival > t) {
+            segments.push({ id: 'IDLE', start: t, end: items[idx].arrival });
+            t = items[idx].arrival;
+          }
+          while (idx < items.length && items[idx].arrival <= t) {
+            queue.push(items[idx++]);
+          }
+          const cur = queue.shift();
+          const slice = Math.min(quantum, cur.rem);
+          const start = t;
+          const end = t + slice;
+          segments.push({ id: cur.id, start, end });
+          t = end;
+          cur.rem -= slice;
+          // A process arriving exactly at the slice boundary joins before the preempted process.
+          while (idx < items.length && items[idx].arrival <= t) {
+            queue.push(items[idx++]);
+          }
+          if (cur.rem > 0) {
+            queue.push(cur);
+          } else {
+            const tat = end - cur.arrival;
+            const wait = tat - cur.burst;
+            metrics[cur.id] = { arrival: cur.arrival, burst: cur.burst, wait, tat, finish: end };
+          }
+        }
+        return summarize('Round Robin', segments, metrics, t);
+      }
+
+      function simulateSRTF(procs) {
+        const remaining = new Map(procs.map(p => [p.id, p.burst]));
+        const segments = [];
+        const metrics = {};
+        let t = 0;
+        let completed = 0;
+
+        while (completed < procs.length) {
+          const ready = procs.filter(p => p.arrival <= t && remaining.get(p.id) > 0);
+          if (ready.length === 0) {
+            const nextArrival = Math.min(...procs
+              .filter(p => remaining.get(p.id) > 0)
+              .map(p => p.arrival));
+            segments.push({ id: 'IDLE', start: t, end: nextArrival });
+            t = nextArrival;
+            continue;
+          }
+
+          ready.sort((a, b) => remaining.get(a.id) - remaining.get(b.id) || a.arrival - b.arrival);
+          const p = ready[0];
+          const nextArrival = Math.min(Infinity, ...procs
+            .filter(candidate => candidate.arrival > t && remaining.get(candidate.id) > 0)
+            .map(candidate => candidate.arrival));
+          const end = Math.min(t + remaining.get(p.id), nextArrival);
+          const previous = segments[segments.length - 1];
+          if (previous?.id === p.id && previous.end === t) previous.end = end;
+          else segments.push({ id: p.id, start: t, end });
+
+          remaining.set(p.id, remaining.get(p.id) - (end - t));
+          t = end;
+          if (remaining.get(p.id) === 0) {
+            completed++;
+            const tat = t - p.arrival;
+            metrics[p.id] = { arrival: p.arrival, burst: p.burst, wait: tat - p.burst, tat, finish: t };
+          }
+        }
+
+        return summarize('SRTF', segments, metrics, t);
+      }
+
+      function summarize(name, segments, metrics, totalTime) {
+        const vals = Object.values(metrics);
+        const avgWait = vals.length ? vals.reduce((s, m) => s + m.wait, 0) / vals.length : 0;
+        const avgTat = vals.length ? vals.reduce((s, m) => s + m.tat, 0) / vals.length : 0;
+        let switches = 0;
+        let previousProcess = null;
+        for (const segment of segments) {
+          if (segment.id === 'IDLE') continue;
+          if (previousProcess !== null && previousProcess !== segment.id) switches++;
+          previousProcess = segment.id;
+        }
+        const throughput = totalTime > 0 ? vals.length / totalTime : 0;
+        return { name, segments, metrics, totalTime, avgWait, avgTat, switches, throughput };
+      }
+
+      // --- RENDERING ---
+      function renderAll() {
+        const fcfs = simulateFCFS(state.processes);
+        const sjn = simulateSJN(state.processes);
+        const srtf = simulateSRTF(state.processes);
+        const rr = simulateRR(state.processes, state.quantum);
+        const results = { fcfs, sjn, srtf, rr };
+        const comparisonMaxTime = Math.max(fcfs.totalTime, sjn.totalTime, srtf.totalTime, rr.totalTime);
+        const maxTime = Math.max(1, state.trackView === 'all' ? comparisonMaxTime : results[state.tableAlgo].totalTime);
+
+        if (state.clock > maxTime) state.clock = maxTime;
+
+        const scrubber = document.getElementById('clock-scrubber');
+        scrubber.max = maxTime;
+        scrubber.value = state.clock;
+        document.getElementById('clock-readout').textContent = `t = ${state.clock} ms`;
+
+        renderProcessList();
+        renderVerdict(results);
+        renderLegend();
+        renderOscilloscope(results, maxTime);
+        renderComparisonChart(results);
+        renderTelemetryTable(results[state.tableAlgo]);
+        renderTelemetryTabs();
+        renderAlgorithmSelector();
+      }
+
+      function renderProcessList() {
+        const list = document.getElementById('process-list');
+        document.getElementById('process-count').textContent = `${state.processes.length} active`;
+        list.innerHTML = '';
+        state.processes.forEach((p, idx) => {
+          const color = getProcColor(p.id);
+          const row = document.createElement('div');
+          row.className = 'bg-light-surface-container-lowest border border-light-outline-variant rounded px-gutter-sm py-gutter-xs flex items-center justify-between gap-gutter-xs';
+          row.innerHTML = `
+            <div class="flex items-center gap-gutter-xs min-w-0">
+              <span class="w-2.5 h-2.5 rounded-full shrink-0 ${color.bg}"></span>
+              <span class="font-mono text-mono-md text-light-on-surface" data-design-text-token="mono-md">${p.id}</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs">
+              <label class="flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant">
+                <span>A</span>
+                <input type="number" min="0" max="30" value="${p.arrival}" data-idx="${idx}" data-field="arrival" aria-label="${p.id} Arrival Time (A)" title="Arrival Time (A)"
+                  class="proc-input w-12 px-1 py-0.5 text-right font-mono text-mono-sm rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface tabular-nums">
+              </label>
+              <label class="flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant">
+                <span>B</span>
+                <input type="number" min="1" max="30" value="${p.burst}" data-idx="${idx}" data-field="burst" aria-label="${p.id} Burst Time (B)" title="Burst Time (B)"
+                  class="proc-input w-12 px-1 py-0.5 text-right font-mono text-mono-sm rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface tabular-nums">
+              </label>
+              <button type="button" data-remove="${idx}" aria-label="Remove ${p.id}"
+                class="remove-proc w-6 h-6 inline-flex items-center justify-center rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-error transition-colors duration-state-change"
+                ${state.processes.length <= 2 ? 'disabled' : ''}>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+              </button>
+            </div>
+          `;
+          list.appendChild(row);
+        });
+
+        list.querySelectorAll('.proc-input').forEach(inp => {
+          inp.addEventListener('change', (e) => {
+            stopPlayback();
+            const idx = Number(e.target.dataset.idx);
+            const field = e.target.dataset.field;
+            const min = field === 'burst' ? 1 : 0;
+            state.processes[idx][field] = Math.max(min, Math.min(30, Number(e.target.value) || min));
+            state.clock = 999;
+            renderAll();
+          });
+        });
+
+        list.querySelectorAll('.remove-proc').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            if (state.processes.length <= 2) return;
+            stopPlayback();
+            const idx = Number(e.currentTarget.dataset.remove);
+            state.processes.splice(idx, 1);
+            state.clock = 999;
+            renderAll();
+          });
+        });
+      }
+
+      function renderVerdict(results) {
+        const list = [
+          { key: 'FCFS', res: results.fcfs, cls: 'text-algo-fcfs' },
+          { key: 'SJN', res: results.sjn, cls: 'text-algo-sjn' },
+          { key: 'SRTF', res: results.srtf, cls: 'text-algo-srtf' },
+          { key: 'RR', res: results.rr, cls: 'text-algo-rr' }
+        ];
+        const bestWait = [...list].sort((a, b) => a.res.avgWait - b.res.avgWait)[0];
+        const bestTat = [...list].sort((a, b) => a.res.avgTat - b.res.avgTat)[0];
+
+        const wEl = document.getElementById('winner-wait');
+        wEl.className = `font-mono text-mono-md tabular-nums underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary ${bestWait.cls}`;
+        wEl.dataset.winnerAlgo = bestWait.key.toLowerCase();
+        wEl.title = `Show ${bestWait.key} in the execution tracks and telemetry matrix`;
+        wEl.textContent = `${bestWait.key} (${bestWait.res.avgWait.toFixed(2)} ms)`;
+
+        const tEl = document.getElementById('winner-tat');
+        tEl.className = `font-mono text-mono-md tabular-nums underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary ${bestTat.cls}`;
+        tEl.dataset.winnerAlgo = bestTat.key.toLowerCase();
+        tEl.title = `Show ${bestTat.key} in the execution tracks and telemetry matrix`;
+        tEl.textContent = `${bestTat.key} (${bestTat.res.avgTat.toFixed(2)} ms)`;
+      }
+
+      function renderLegend() {
+        const legend = document.getElementById('process-legend');
+        legend.innerHTML = '';
+        state.processes.forEach(p => {
+          const color = getProcColor(p.id);
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          const isActive = state.hoveredPid === p.id;
+          chip.className = `inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full border font-mono text-mono-sm transition-colors duration-state-change ${
+            isActive ? 'border-light-on-surface bg-light-surface-container' : 'border-light-outline-variant bg-light-surface-container-low'
+          }`;
+          chip.innerHTML = `<span class="w-2 h-2 rounded-full ${color.bg}"></span><span>${p.id}</span>`;
+          chip.addEventListener('mouseenter', () => { state.hoveredPid = p.id; highlightProcess(); });
+          chip.addEventListener('mouseleave', () => { state.hoveredPid = null; highlightProcess(); });
+          legend.appendChild(chip);
+        });
+      }
+
+      function renderOscilloscope(results, maxTime) {
+        const container = document.getElementById('gantt-oscilloscope');
+        const tracks = [
+          { key: 'FCFS', algoKey: 'fcfs', sub: 'Non-preemptive FIFO', res: results.fcfs, accent: 'text-algo-fcfs', hex: '#C2410C' },
+          { key: 'SJN', algoKey: 'sjn', sub: 'Shortest Job Next', res: results.sjn, accent: 'text-algo-sjn', hex: '#1D4ED8' },
+          { key: 'SRTF', algoKey: 'srtf', sub: 'Shortest Remaining Time First', res: results.srtf, accent: 'text-algo-srtf', hex: '#7C3AED' },
+          { key: 'Round Robin', algoKey: 'rr', sub: `Quantum q = ${state.quantum} ms`, res: results.rr, accent: 'text-algo-rr', hex: '#0F766E' }
+        ];
+        const visibleTracks = state.trackView === 'all'
+          ? tracks
+          : tracks.filter(track => track.algoKey === state.tableAlgo);
+        const selectedTrack = tracks.find(track => track.algoKey === state.tableAlgo);
+        document.getElementById('gantt-description').textContent = state.trackView === 'all'
+          ? 'Compare every algorithm on the same timeline. Hover a block for timing and metrics.'
+          : `Showing ${selectedTrack.key} only. Hover a block for timing and metrics; choose Compare all above to see every algorithm.`;
+
+        const playheadPct = (state.clock / maxTime) * 100;
+        const tickStep = maxTime <= 12 ? 1 : 2;
+        const labelStep = maxTime <= 20 ? 2 : maxTime <= 40 ? 4 : 10;
+        const ticks = [];
+        for (let time = 0; time <= maxTime; time += tickStep) ticks.push(time);
+        if (ticks[ticks.length - 1] !== maxTime) ticks.push(maxTime);
+        const gridLines = ticks.filter(time => time > 0 && time < maxTime)
+          .map(time => `<span aria-hidden="true" style="left:${time / maxTime * 100}%;border-left:1px solid rgba(141,113,104,.28)" class="absolute inset-y-0 pointer-events-none z-10"></span>`)
+          .join('');
+        const axisLabels = ticks
+          .filter(time => time === 0 || time === maxTime || (time % labelStep === 0 && maxTime - time >= labelStep))
+          .map(time => {
+            const anchor = time === 0 ? 'translateX(0)' : time === maxTime ? 'translateX(-100%)' : 'translateX(-50%)';
+            return `<span style="left:${time / maxTime * 100}%;transform:${anchor}" class="absolute top-0 whitespace-nowrap">${time} ms</span>`;
+          })
+          .join('');
+
+        container.innerHTML = visibleTracks.map(tr => {
+          const bars = tr.res.segments.map(seg => {
+            const widthPct = ((seg.end - seg.start) / maxTime) * 100;
+            const visibleEnd = Math.min(seg.end, state.clock);
+            const activeRatio = seg.end > seg.start ? Math.max(0, (visibleEnd - seg.start) / (seg.end - seg.start)) : 1;
+            if (seg.id === 'IDLE') {
+              return `
+                <div data-pid="IDLE" data-algo="${tr.key}" data-start="${seg.start}" data-end="${seg.end}" style="width: ${widthPct}%" class="gantt-seg h-11 gantt-idle border-r-2 border-light-outline-variant flex items-center justify-center shrink-0 cursor-help" aria-label="${tr.key}: CPU idle from ${seg.start} to ${seg.end}; no process is ready">
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant font-semibold tracking-wider">IDLE</span>
+                </div>
+              `;
+            }
+            const color = getProcColor(seg.id);
+            const metric = tr.res.metrics[seg.id];
+            const opacityClass = activeRatio <= 0 ? 'opacity-25' : 'opacity-100';
+            return `
+              <div
+                data-pid="${seg.id}"
+                data-algo="${tr.key}"
+                data-start="${seg.start}"
+                data-end="${seg.end}"
+                data-wait="${metric.wait}"
+                data-tat="${metric.tat}"
+                style="width: ${widthPct}%"
+                class="gantt-seg h-11 ${color.bg} ${color.text} ${opacityClass} border-r-2 border-light-surface-container-lowest flex flex-col items-center justify-center shrink-0 cursor-pointer transition-opacity duration-state-change px-1 overflow-hidden"
+              >
+                <span class="font-mono text-mono-sm leading-none">${seg.id}</span>
+                <span class="font-mono text-mono-sm leading-none mt-0.5">${seg.start}-${seg.end}</span>
+              </div>
+            `;
+          }).join('');
+
+          return `
+            <div data-algo-key="${tr.algoKey}" style="--track-accent:${tr.hex}" class="execution-track grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center ${state.highlightedAlgo === tr.algoKey ? 'track-highlight' : ''}">
+              <div class="md:col-span-3 flex items-center justify-between md:flex-col md:items-start gap-gutter-xs">
+                <div>
+                  <h3 class="font-title text-title-sm ${tr.accent}" data-design-text-token="title-sm">${tr.key}</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">${tr.sub}</p>
+                </div>
+                <div class="flex items-center gap-gutter-sm font-mono text-mono-sm text-light-on-surface tabular-nums">
+                  <span>W: ${tr.res.avgWait.toFixed(1)}ms</span>
+                  <span class="text-light-on-surface-variant">·</span>
+                  <span>T: ${tr.res.avgTat.toFixed(1)}ms</span>
+                </div>
+              </div>
+              <div class="md:col-span-9 relative">
+                <div class="w-full h-11 rounded bg-light-surface-container-low border border-light-outline-variant overflow-hidden flex relative">
+                  ${bars}
+                  ${gridLines}
+                  <div style="left: ${playheadPct}%" class="absolute top-0 bottom-0 w-0.5 bg-light-on-surface pointer-events-none z-10"></div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('') + `
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md">
+            <div class="hidden md:block md:col-span-3"></div>
+            <div class="md:col-span-9 relative h-5 font-mono text-mono-sm text-light-on-surface-variant tabular-nums pt-gutter-xs border-t border-light-outline-variant">
+              ${axisLabels}
+            </div>
+          </div>
+        `;
+
+        container.querySelectorAll('.gantt-seg').forEach(seg => {
+          seg.addEventListener('mouseenter', (e) => {
+            const block = e.currentTarget;
+            state.hoveredPid = block.dataset.pid;
+            highlightProcess();
+            const tooltip = document.getElementById('gantt-tooltip');
+            tooltip.textContent = block.dataset.pid === 'IDLE'
+              ? `${block.dataset.algo} · IDLE\nStart: ${block.dataset.start} ms  |  End: ${block.dataset.end} ms\nCPU idle: no process was ready`
+              : `${block.dataset.algo} · ${block.dataset.pid}\nStart: ${block.dataset.start} ms  |  End: ${block.dataset.end} ms\nWaiting: ${block.dataset.wait} ms  |  Turnaround: ${block.dataset.tat} ms`;
+            tooltip.style.display = 'block';
+            positionTooltip(e);
+          });
+          seg.addEventListener('mouseleave', () => {
+            state.hoveredPid = null;
+            highlightProcess();
+            document.getElementById('gantt-tooltip').style.display = 'none';
+          });
+          seg.addEventListener('mousemove', positionTooltip);
+        });
+      }
+
+      function positionTooltip(e) {
+        const tooltip = document.getElementById('gantt-tooltip');
+        tooltip.style.left = `${Math.max(8, Math.min(e.clientX + 14, window.innerWidth - tooltip.offsetWidth - 8))}px`;
+        tooltip.style.top = `${Math.max(8, Math.min(e.clientY + 14, window.innerHeight - tooltip.offsetHeight - 8))}px`;
+      }
+
+      function highlightProcess() {
+        document.querySelectorAll('.gantt-seg').forEach(el => {
+          if (!state.hoveredPid) {
+            el.style.filter = '';
+            el.classList.remove('ring-2', 'ring-light-on-surface', 'z-10');
+          } else if (el.dataset.pid === state.hoveredPid) {
+            el.style.filter = 'brightness(1.08)';
+            el.classList.add('ring-2', 'ring-light-on-surface', 'z-10');
+          } else {
+            el.style.filter = 'opacity(0.35)';
+            el.classList.remove('ring-2', 'ring-light-on-surface', 'z-10');
+          }
+        });
+        document.querySelectorAll('#telemetry-tbody tr').forEach(tr => {
+          if (state.hoveredPid && tr.dataset.pid === state.hoveredPid) {
+            tr.classList.add('bg-light-surface-container');
+          } else {
+            tr.classList.remove('bg-light-surface-container');
+          }
+        });
+      }
+
+      function renderComparisonChart(results) {
+        const wrap = document.getElementById('comparison-chart-wrap');
+        if (state.chartMode === 'avg') {
+          const items = [
+            { label: 'FCFS', wait: results.fcfs.avgWait, tat: results.fcfs.avgTat, color: '#C2410C' },
+            { label: 'SJN', wait: results.sjn.avgWait, tat: results.sjn.avgTat, color: '#1D4ED8' },
+            { label: 'SRTF', wait: results.srtf.avgWait, tat: results.srtf.avgTat, color: '#7C3AED' },
+            { label: 'Round Robin', wait: results.rr.avgWait, tat: results.rr.avgTat, color: '#0F766E' }
+          ];
+          const maxVal = Math.max(1, ...items.map(i => Math.max(i.wait, i.tat))) * 1.18;
+          const W = 560, H = 230, padL = 44, padR = 20, padT = 24, padB = 38;
+          const plotW = W - padL - padR;
+          const plotH = H - padT - padB;
+          const groupW = plotW / items.length;
+
+          const gridLines = [0, 0.25, 0.5, 0.75, 1].map(f => {
+            const y = padT + plotH * (1 - f);
+            const val = (maxVal * f).toFixed(0);
+            return `
+              <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#E1BFB5" stroke-dasharray="3 3" />
+              <text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#59413A" font-family="Geist Mono, monospace" font-size="11">${val}</text>
+            `;
+          }).join('');
+
+          const bars = items.map((item, i) => {
+            const cx = padL + groupW * i + groupW / 2;
+            const bw = 34;
+            const hWait = (item.wait / maxVal) * plotH;
+            const hTat = (item.tat / maxVal) * plotH;
+            const yWait = padT + plotH - hWait;
+            const yTat = padT + plotH - hTat;
+            return `
+              <rect x="${cx - bw - 4}" y="${yWait}" width="${bw}" height="${hWait}" rx="4" fill="${item.color}" opacity="0.55" />
+              <text x="${cx - bw / 2 - 4}" y="${yWait - 6}" text-anchor="middle" fill="#1B1C1A" font-family="Geist Mono, monospace" font-size="11">${item.wait.toFixed(1)}</text>
+
+              <rect x="${cx + 4}" y="${yTat}" width="${bw}" height="${hTat}" rx="4" fill="${item.color}" />
+              <text x="${cx + bw / 2 + 4}" y="${yTat - 6}" text-anchor="middle" fill="#1B1C1A" font-family="Geist Mono, monospace" font-size="11">${item.tat.toFixed(1)}</text>
+
+              <text x="${cx}" y="${H - 12}" text-anchor="middle" fill="#1B1C1A" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">${item.label}</text>
+            `;
+          }).join('');
+
+          wrap.innerHTML = `
+            <div class="w-full flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-end gap-gutter-md font-label text-label-sm text-light-on-surface-variant">
+                <span class="inline-flex items-center gap-gutter-xs"><span class="w-3 h-3 rounded-sm bg-light-on-surface-variant opacity-50"></span>Avg Waiting Time</span>
+                <span class="inline-flex items-center gap-gutter-xs"><span class="w-3 h-3 rounded-sm bg-light-on-surface-variant"></span>Avg Turnaround Time</span>
+              </div>
+              <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto" role="img" aria-label="Average waiting and turnaround time comparison">
+                ${gridLines}
+                ${bars}
+              </svg>
+            </div>
+          `;
+        } else {
+          const procs = state.processes;
+          const maxVal = Math.max(1, ...procs.map(p => Math.max(
+            results.fcfs.metrics[p.id]?.wait || 0,
+            results.sjn.metrics[p.id]?.wait || 0,
+            results.srtf.metrics[p.id]?.wait || 0,
+            results.rr.metrics[p.id]?.wait || 0
+          ))) * 1.2;
+          const W = 560, H = 230, padL = 44, padR = 20, padT = 24, padB = 38;
+          const plotW = W - padL - padR;
+          const plotH = H - padT - padB;
+          const groupW = plotW / procs.length;
+
+          const gridLines = [0, 0.25, 0.5, 0.75, 1].map(f => {
+            const y = padT + plotH * (1 - f);
+            const val = (maxVal * f).toFixed(0);
+            return `
+              <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#E1BFB5" stroke-dasharray="3 3" />
+              <text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#59413A" font-family="Geist Mono, monospace" font-size="11">${val}</text>
+            `;
+          }).join('');
+
+          const bars = procs.map((p, i) => {
+            const cx = padL + groupW * i + groupW / 2;
+            const bw = Math.min(16, (groupW - 24) / 4);
+            const vals = [
+              { v: results.fcfs.metrics[p.id]?.wait || 0, c: '#C2410C' },
+              { v: results.sjn.metrics[p.id]?.wait || 0, c: '#1D4ED8' },
+              { v: results.srtf.metrics[p.id]?.wait || 0, c: '#7C3AED' },
+              { v: results.rr.metrics[p.id]?.wait || 0, c: '#0F766E' }
+            ];
+            const rects = vals.map((d, j) => {
+              const x = cx + (j - (vals.length - 1) / 2) * (bw + 2);
+              const h = (d.v / maxVal) * plotH;
+              const y = padT + plotH - h;
+              return `<rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="3" fill="${d.c}" />`;
+            }).join('');
+            return `
+              ${rects}
+              <text x="${cx}" y="${H - 12}" text-anchor="middle" fill="#1B1C1A" font-family="Geist Mono, monospace" font-size="12" font-weight="600">${p.id}</text>
+            `;
+          }).join('');
+
+          wrap.innerHTML = `
+            <div class="w-full flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-end gap-gutter-md font-label text-label-sm text-light-on-surface-variant">
+                <span class="inline-flex items-center gap-gutter-xs"><span class="w-2.5 h-2.5 rounded-full bg-algo-fcfs"></span>FCFS</span>
+                <span class="inline-flex items-center gap-gutter-xs"><span class="w-2.5 h-2.5 rounded-full bg-algo-sjn"></span>SJN</span>
+                <span class="inline-flex items-center gap-gutter-xs"><span class="w-2.5 h-2.5 rounded-full bg-algo-srtf"></span>SRTF</span>
+                <span class="inline-flex items-center gap-gutter-xs"><span class="w-2.5 h-2.5 rounded-full bg-algo-rr"></span>RR</span>
+                <span>(Waiting Time ms)</span>
+              </div>
+              <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto" role="img" aria-label="Per-process waiting time comparison">
+                ${gridLines}
+                ${bars}
+              </svg>
+            </div>
+          `;
+        }
+      }
+
+      function renderTelemetryTabs() {
+        const colors = {
+          fcfs: 'text-algo-fcfs',
+          sjn: 'text-algo-sjn',
+          srtf: 'text-algo-srtf',
+          rr: 'text-algo-rr'
+        };
+        document.querySelectorAll('.table-algo-btn').forEach(button => {
+          const active = button.dataset.algo === state.tableAlgo;
+          button.setAttribute('aria-selected', String(active));
+          button.classList.toggle('bg-light-surface-container-lowest', active);
+          button.classList.toggle('shadow-sm', active);
+          button.classList.remove('text-algo-fcfs', 'text-algo-sjn', 'text-algo-srtf', 'text-algo-rr');
+          button.classList.toggle('text-light-on-surface-variant', !active);
+          if (active) button.classList.add(colors[button.dataset.algo]);
+        });
+      }
+
+      function renderAlgorithmSelector() {
+        const colors = {
+          fcfs: 'text-algo-fcfs',
+          sjn: 'text-algo-sjn',
+          srtf: 'text-algo-srtf',
+          rr: 'text-algo-rr'
+        };
+        document.querySelectorAll('.algorithm-select-btn').forEach(button => {
+          const active = button.dataset.algoSelect === state.tableAlgo;
+          button.setAttribute('aria-pressed', String(active));
+          button.classList.toggle('border-light-primary', active);
+          button.classList.toggle('border-light-outline-variant', !active);
+          button.classList.toggle('bg-light-surface-container-low', active);
+          button.classList.toggle('shadow-sm', active);
+          button.classList.remove('text-algo-fcfs', 'text-algo-sjn', 'text-algo-srtf', 'text-algo-rr');
+          button.classList.toggle('text-light-on-surface-variant', !active);
+          if (active) button.classList.add(colors[button.dataset.algoSelect]);
+        });
+        document.querySelectorAll('.track-view-btn').forEach(button => {
+          const active = button.dataset.trackView === state.trackView;
+          button.setAttribute('aria-pressed', String(active));
+          button.classList.toggle('bg-light-surface-container-lowest', active);
+          button.classList.toggle('text-light-on-surface', active);
+          button.classList.toggle('text-light-on-surface-variant', !active);
+          button.classList.toggle('shadow-sm', active);
+        });
+      }
+
+      function selectAlgorithm(algo) {
+        state.tableAlgo = algo;
+        state.highlightedAlgo = algo;
+        renderAll();
+      }
+
+      function renderTelemetryTable(res) {
+        const tbody = document.getElementById('telemetry-tbody');
+        tbody.innerHTML = state.processes.map(p => {
+          const m = res.metrics[p.id] || { arrival: p.arrival, burst: p.burst, wait: 0, tat: 0 };
+          const color = getProcColor(p.id);
+          return `
+            <tr data-pid="${p.id}" class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface">
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="w-2 h-2 rounded-full ${color.bg}"></span>
+                  <span data-design-text-token="mono-md">${p.id}</span>
+                </div>
+              </td>
+              <td class="px-gutter-sm py-gutter-sm font-mono text-mono-md text-light-on-surface-variant text-right tabular-nums" data-design-text-token="mono-md">${m.arrival}</td>
+              <td class="px-gutter-sm py-gutter-sm font-mono text-mono-md text-light-on-surface-variant text-right tabular-nums" data-design-text-token="mono-md">${m.burst}</td>
+              <td class="px-gutter-sm py-gutter-sm font-mono text-mono-md text-light-on-surface text-right tabular-nums" data-design-text-token="mono-md">${m.wait} ms</td>
+              <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface text-right tabular-nums" data-design-text-token="mono-md">${m.tat} ms</td>
+            </tr>
+          `;
+        }).join('');
+
+        document.getElementById('telemetry-algo-name').textContent = res.name;
+        document.getElementById('ctx-switches').textContent = res.switches;
+        document.getElementById('throughput-val').textContent = `${res.throughput.toFixed(2)} proc/ms`;
+      }
+
+      // --- EVENT LISTENERS ---
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          stopPlayback();
+          const key = e.currentTarget.dataset.preset;
+          state.preset = key;
+          state.processes = JSON.parse(JSON.stringify(PRESETS[key]));
+          if (key === 'project') {
+            state.quantum = window.SIM_DATA?.quantum || 2;
+            document.getElementById('quantum-val').textContent = `${state.quantum} ms`;
+          }
+          state.clock = 999;
+          document.querySelectorAll('.preset-btn').forEach(b => {
+            const active = b.dataset.preset === key;
+            b.classList.toggle('border-light-primary', active);
+            b.classList.toggle('border-light-outline-variant', !active);
+            b.classList.toggle('text-light-on-surface', active);
+            b.classList.toggle('text-light-on-surface-variant', !active);
+          });
+          renderAll();
+        });
+      });
+
+      document.getElementById('quantum-dec').addEventListener('click', () => {
+        stopPlayback();
+        state.quantum = Math.max(1, state.quantum - 1);
+        document.getElementById('quantum-val').textContent = `${state.quantum} ms`;
+        renderAll();
+      });
+      document.getElementById('quantum-inc').addEventListener('click', () => {
+        stopPlayback();
+        state.quantum = Math.min(8, state.quantum + 1);
+        document.getElementById('quantum-val').textContent = `${state.quantum} ms`;
+        renderAll();
+      });
+
+      document.getElementById('add-process-btn').addEventListener('click', () => {
+        if (state.processes.length >= 7) return;
+        stopPlayback();
+        const usedIds = new Set(state.processes.map(p => p.id));
+        let nextNum = 1;
+        while (usedIds.has(`P${nextNum}`)) nextNum++;
+        state.processes.push({ id: `P${nextNum}`, arrival: nextNum - 1, burst: 3 + (nextNum % 4) });
+        state.clock = 999;
+        renderAll();
+      });
+
+      document.getElementById('reset-queue-btn').addEventListener('click', () => {
+        stopPlayback();
+        state.processes = JSON.parse(JSON.stringify(PRESETS[state.preset]));
+        state.clock = 999;
+        renderAll();
+      });
+
+      document.getElementById('clock-scrubber').addEventListener('input', (e) => {
+        stopPlayback();
+        state.clock = Number(e.target.value);
+        renderAll();
+      });
+
+      document.getElementById('step-btn').addEventListener('click', () => {
+        const max = Number(document.getElementById('clock-scrubber').max);
+        state.clock = state.clock >= max ? 0 : state.clock + 1;
+        renderAll();
+      });
+
+      document.getElementById('rewind-btn').addEventListener('click', () => {
+        stopPlayback();
+        state.clock = 0;
+        renderAll();
+      });
+
+      document.getElementById('play-pause-btn').addEventListener('click', () => {
+        if (state.playing) {
+          stopPlayback();
+        } else {
+          const max = Number(document.getElementById('clock-scrubber').max);
+          if (state.clock >= max) state.clock = 0;
+          state.playing = true;
+          document.getElementById('play-icon').textContent = 'pause';
+          document.getElementById('play-label').textContent = 'Pause';
+          state.timer = setInterval(() => {
+            const currentMax = Number(document.getElementById('clock-scrubber').max);
+            if (state.clock >= currentMax) {
+              stopPlayback();
+              return;
+            }
+            state.clock++;
+            renderAll();
+          }, 260);
+        }
+      });
+
+      document.querySelectorAll('.chart-mode-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          state.chartMode = e.currentTarget.id === 'chart-tab-avg' ? 'avg' : 'proc';
+          document.querySelectorAll('.chart-mode-btn').forEach(b => {
+            const active = b === e.currentTarget;
+            b.setAttribute('aria-selected', String(active));
+            b.classList.toggle('bg-light-surface-container-lowest', active);
+            b.classList.toggle('text-light-on-surface', active);
+            b.classList.toggle('shadow-sm', active);
+            b.classList.toggle('text-light-on-surface-variant', !active);
+          });
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll('.table-algo-btn').forEach(btn => {
+        btn.addEventListener('click', () => selectAlgorithm(btn.dataset.algo));
+      });
+
+      document.querySelectorAll('.algorithm-select-btn').forEach(btn => {
+        btn.addEventListener('click', () => selectAlgorithm(btn.dataset.algoSelect));
+      });
+
+      document.querySelectorAll('.track-view-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.trackView = btn.dataset.trackView;
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll('[data-winner-algo]').forEach(button => {
+        button.addEventListener('click', () => selectAlgorithm(button.dataset.winnerAlgo));
+      });
+
+      renderAll();
+    })();
+  </script>
+
+
+</body></html>
