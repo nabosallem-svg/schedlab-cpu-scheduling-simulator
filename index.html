@@ -210,9 +210,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </span>
       </header>
 
-      <!-- Optional Example Presets -->
-      <details class="order-4 lg:col-span-3 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md">
-        <summary class="cursor-pointer font-label text-label-lg text-light-on-surface">Presets</summary>
+      <!-- Example Presets -->
+      <section aria-labelledby="presets-heading" class="order-4 lg:col-span-3 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md">
+        <h2 id="presets-heading" class="font-label text-label-lg text-light-on-surface">Presets</h2>
         <div class="grid grid-cols-1 gap-gutter-xs mt-gutter-sm" id="preset-buttons">
           <button type="button" data-preset="project" class="preset-btn text-left px-gutter-md py-gutter-sm rounded border border-light-primary bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg flex items-center justify-between transition-colors duration-state-change">
             <span data-design-text-token="label-lg">Project data</span>
@@ -231,7 +231,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">staggered arrivals</span>
           </button>
         </div>
-      </details>
+      </section>
 
       <!-- Round Robin Quantum Dial -->
       <section class="order-3 lg:col-span-3 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex items-center justify-between gap-gutter-xs">
