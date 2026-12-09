@@ -212,7 +212,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- Optional Example Presets -->
       <details class="order-4 lg:col-span-3 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md">
-        <summary class="cursor-pointer font-label text-label-lg text-light-on-surface">Presets <span class="font-body text-body-sm text-light-on-surface-variant">optional</span></summary>
+        <summary class="cursor-pointer font-label text-label-lg text-light-on-surface">Presets</summary>
         <div class="grid grid-cols-1 gap-gutter-xs mt-gutter-sm" id="preset-buttons">
           <button type="button" data-preset="project" class="preset-btn text-left px-gutter-md py-gutter-sm rounded border border-light-primary bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg flex items-center justify-between transition-colors duration-state-change">
             <span data-design-text-token="label-lg">Project data</span>
@@ -1078,12 +1078,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         };
         document.querySelectorAll('.table-algo-btn').forEach(button => {
           const active = button.dataset.algo === state.tableAlgo;
+          const goldAccent = active && button.dataset.algo === 'srtf';
           button.setAttribute('aria-selected', String(active));
-          button.classList.toggle('bg-light-surface-container-lowest', active);
+          button.classList.toggle('bg-light-surface-container-lowest', active && !goldAccent);
+          button.classList.toggle('bg-warning', goldAccent);
           button.classList.toggle('shadow-sm', active);
-          button.classList.remove('text-algo-fcfs', 'text-algo-sjn', 'text-algo-srtf', 'text-algo-rr');
+          button.classList.remove('text-algo-fcfs', 'text-algo-sjn', 'text-algo-srtf', 'text-algo-rr', 'text-light-on-primary');
           button.classList.toggle('text-light-on-surface-variant', !active);
-          if (active) button.classList.add(colors[button.dataset.algo]);
+          if (goldAccent) {
+            button.classList.add('text-light-on-primary');
+          } else if (active) {
+            button.classList.add(colors[button.dataset.algo]);
+          }
         });
       }
 
@@ -1096,14 +1102,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         };
         document.querySelectorAll('.algorithm-select-btn').forEach(button => {
           const active = button.dataset.algoSelect === state.tableAlgo;
+          const goldAccent = active && button.dataset.algoSelect === 'srtf';
           button.setAttribute('aria-pressed', String(active));
-          button.classList.toggle('border-light-primary', active);
+          button.classList.toggle('border-light-primary', active && !goldAccent);
+          button.classList.toggle('border-warning', goldAccent);
           button.classList.toggle('border-light-outline-variant', !active);
-          button.classList.toggle('bg-light-surface-container-low', active);
+          button.classList.toggle('bg-light-surface-container-lowest', !goldAccent);
+          button.classList.toggle('bg-light-surface-container-low', active && !goldAccent);
+          button.classList.toggle('bg-warning', goldAccent);
+          button.classList.toggle('hover:bg-light-surface-container-low', !goldAccent);
           button.classList.toggle('shadow-sm', active);
-          button.classList.remove('text-algo-fcfs', 'text-algo-sjn', 'text-algo-srtf', 'text-algo-rr');
+          button.classList.remove('text-algo-fcfs', 'text-algo-sjn', 'text-algo-srtf', 'text-algo-rr', 'text-light-on-primary');
           button.classList.toggle('text-light-on-surface-variant', !active);
-          if (active) button.classList.add(colors[button.dataset.algoSelect]);
+          if (goldAccent) {
+            button.classList.add('text-light-on-primary');
+          } else if (active) {
+            button.classList.add(colors[button.dataset.algoSelect]);
+          }
         });
         document.querySelectorAll('.track-view-btn').forEach(button => {
           const active = button.dataset.trackView === state.trackView;
